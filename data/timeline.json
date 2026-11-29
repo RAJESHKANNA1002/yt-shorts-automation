@@ -1,0 +1,12 @@
+{
+  "stats": {
+    "total_views": 0,
+    "avg_retention": 0.0,
+    "pending_prs": 0
+  },
+  "chart": {
+    "labels": [],
+    "views": []
+  },
+  "events": []
+}

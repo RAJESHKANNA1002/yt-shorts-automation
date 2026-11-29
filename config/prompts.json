@@ -1,0 +1,26 @@
+{
+  "hook_templates": [
+    "Stop wasting ${amount} on {expense}",
+    "How I saved ${amount}/year on {expense}",
+    "The {app/bank} hack that pays you ${amount}",
+    "Why you're losing ${amount} to {fee}",
+    "{number} money leaks draining your account",
+    "This {credit card/app} gives you ${amount} back",
+    "Automate your {expense} and save ${amount}/mo"
+  ],
+  "structure": {
+    "hook": "0-1s: Visual + audio hook, max 15 words",
+    "proof": "1-3s: Specific result/number/screenshot, max 25 words",
+    "step1": "3-6s: Actionable step 1, max 30 words",
+    "step2": "6-9s: Actionable step 2, max 30 words",
+    "step3": "9-12s: Actionable step 3, max 30 words",
+    "catch": "12-14s: Caveat/contrarian twist, max 20 words",
+    "cta": "14-15s: Save/Follow for Part 2, max 10 words"
+  },
+  "cta_variants": [
+    "Save this for later",
+    "Follow for Part 2",
+    "Comment 'GUIDE' for full list",
+    "Share with someone who needs this"
+  ]
+}

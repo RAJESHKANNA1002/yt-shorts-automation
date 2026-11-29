@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>YT Automation & Analytics Dashboard</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: #0f172a; color: #f8fafc; margin: 0; padding: 20px; }
+        .container { max-width: 1200px; margin: 0 auto; }
+        header { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #334155; padding-bottom: 15px; margin-bottom: 20px; }
+        h1 { margin: 0; font-size: 24px; color: #38bdf8; }
+        .badge { background: #0284c7; color: white; padding: 4px 12px; border-radius: 12px; font-size: 12px; }
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; margin-bottom: 20px; }
+        .card { background: #1e293b; border: 1px solid #334155; border-radius: 8px; padding: 20px; }
+        .card h3 { margin-top: 0; color: #94a3b8; font-size: 14px; text-transform: uppercase; }
+        .stat { font-size: 28px; font-weight: bold; color: #f1f5f9; }
+        .timeline-box { background: #1e293b; border: 1px solid #334155; border-radius: 8px; padding: 20px; max-height: 400px; overflow-y: auto; }
+        .timeline-item { display: flex; justify-content: space-between; padding: 10px 0; border-bottom: 1px solid #334155; font-size: 14px; }
+        .status-ok { color: #4ade80; }
+        .status-pr { color: #facc15; }
+        canvas { max-height: 250px; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>YouTube Autonomous Engine</h1>
+            <span class="badge">Level 3: Semi-Autonomous</span>
+        </header>
+
+        <div class="grid">
+            <div class="card">
+                <h3>Total Views (30D)</h3>
+                <div class="stat" id="stat-views">Loading...</div>
+            </div>
+            <div class="card">
+                <h3>Avg 3s Retention</h3>
+                <div class="stat" id="stat-retention">Loading...</div>
+            </div>
+            <div class="card">
+                <h3>Active PRs Awaiting Merge</h3>
+                <div class="stat" id="stat-prs">Loading...</div>
+            </div>
+        </div>
+
+        <div class="grid" style="grid-template-columns: 2fr 1fr;">
+            <div class="card">
+                <h3>Channel Performance Trend</h3>
+                <canvas id="trendChart"></canvas>
+            </div>
+            <div class="card timeline-box">
+                <h3>Live Execution Flow</h3>
+                <div id="timeline-list">Loading timeline...</div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        fetch('data/timeline.json')
+            .then(res => res.json())
+            .then(data => {
+                document.getElementById('stat-views').innerText = data.stats.total_views.toLocaleString();
+                document.getElementById('stat-retention').innerText = data.stats.avg_retention + '%';
+                document.getElementById('stat-prs').innerText = data.stats.pending_prs;
+
+                // Timeline render
+                const list = document.getElementById('timeline-list');
+                list.innerHTML = data.events.map(ev => `
+                    <div class="timeline-item">
+                        <span>${ev.time} - ${ev.step}</span>
+                        <span class="${ev.status === 'ok' ? 'status-ok' : 'status-pr'}">${ev.status}</span>
+                    </div>
+                `).join('');
+
+                // Chart render
+                const ctx = document.getElementById('trendChart').getContext('2d');
+                new Chart(ctx, {
+                    type: 'line',
+                    data: {
+                        labels: data.chart.labels,
+                        datasets: [{
+                            label: 'Daily Views',
+                            data: data.chart.views,
+                            borderColor: '#38bdf8',
+                            tension: 0.3
+                        }]
+                    },
+                    options: { responsive: true, maintainAspectRatio: false }
+                });
+            }).catch(err => {
+                document.getElementById('timeline-list').innerText = 'No run data yet. Run GitHub Action to populate.';
+            });
+    </script>
+</body>
+</html>
