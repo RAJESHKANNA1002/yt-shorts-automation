@@ -1,12 +1,58 @@
 {
   "stats": {
-    "total_views": 0,
-    "avg_retention": 0.0,
-    "pending_prs": 0
+    "total_views": 18307,
+    "avg_retention": 78.7,
+    "pending_prs": 1
   },
   "chart": {
-    "labels": [],
-    "views": []
+    "labels": [
+      "Sun"
+    ],
+    "views": [
+      18307
+    ]
   },
-  "events": []
+  "events": [
+    {
+      "time": "09:53:55 UTC",
+      "step": "PR #42 created: Optimize hooks for credit card rewards",
+      "status": "pr"
+    },
+    {
+      "time": "09:53:55 UTC",
+      "step": "Analytics synced: 18307 views, 78.7% @3s",
+      "status": "ok",
+      "views": 18307,
+      "retention_3s": 78.7,
+      "ctr": 3.3,
+      "subs_gained": 75
+    },
+    {
+      "time": "09:53:55 UTC",
+      "step": "Uploaded to YouTube: vid_43296",
+      "status": "ok",
+      "url": "https://youtube.com/shorts/..."
+    },
+    {
+      "time": "09:53:55 UTC",
+      "step": "Video assembled (FFmpeg, 45s)",
+      "status": "ok"
+    },
+    {
+      "time": "09:53:55 UTC",
+      "step": "Stock clips fetched (8 clips from Pexels)",
+      "status": "ok"
+    },
+    {
+      "time": "09:53:55 UTC",
+      "step": "Voice generated (ElevenLabs)",
+      "status": "ok",
+      "cost_usd": 0.003
+    },
+    {
+      "time": "09:53:55 UTC",
+      "step": "Script generated: How I saved ${amount}/year on {expense}...",
+      "status": "ok"
+    }
+  ]
 }
