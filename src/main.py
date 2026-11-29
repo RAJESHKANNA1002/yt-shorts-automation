@@ -362,7 +362,7 @@ def main():
     os.makedirs("output", exist_ok=True)
 
     # 1. Generate script
-    script = generate_script(prompts)
+    script = generate_script(prompts, niche)
     data = add_event(data, f"Script generated: {script['hook'][:40]}...")
     print(f"  ✅ Script: {script['hook']}")
 
