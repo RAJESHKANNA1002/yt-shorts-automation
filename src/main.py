@@ -169,10 +169,14 @@ TAGS: five comma-separated keywords"""
 
 def generate_voice(text, output_path):
     """Generate voiceover via ElevenLabs API"""
-    voice_id = os.getenv("ELEVENLABS_VOICE_ID", "21m00Tcm4TlvDq8ikWAM")  # Default: Adam
+    voice_id = os.getenv("ELEVENLABS_VOICE_ID", "").strip() or "21m00Tcm4TlvDq8ikWAM"
+    api_key = os.getenv("ELEVENLABS_KEY", "").strip()
+    if not api_key:
+        raise ValueError("ELEVENLABS_KEY secret is missing or empty")
+
     url = f"https://api.elevenlabs.io/v1/text-to-speech/{voice_id}"
     headers = {
-        "xi-api-key": os.getenv("ELEVENLABS_KEY"),
+        "xi-api-key": api_key,
         "Content-Type": "application/json"
     }
     payload = {
