@@ -121,9 +121,13 @@ TITLE: clickable title under 60 characters
 TAGS: five comma-separated keywords"""
 
     try:
+        api_key = os.getenv("GROQ_KEY", "").strip()
+        if not api_key:
+            raise ValueError("GROQ_KEY secret is missing")
+
         resp = requests.post(
             "https://api.groq.com/openai/v1/chat/completions",
-            headers={"Authorization": f"Bearer {os.getenv('GROQ_KEY')}"},
+            headers={"Authorization": f"Bearer {api_key}"},
             json={
                 "model": "llama-3.3-70b-versatile",
                 "messages": [{"role": "user", "content": prompt}],
